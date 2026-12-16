@@ -14,6 +14,30 @@
       overflow-x: hidden;
       line-height: 1.5;
     }
+    .background-slideshow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .background-slide {
+      position: absolute;
+      inset: 0;
+      background-position: center;
+      background-size: cover;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+    .background-slide.is-active { opacity: 1; }
+    main.container, footer { position: relative; z-index: 1; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid #c4b5fd;
+      outline-offset: 4px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .background-slide { transition-duration: 0.01ms; }
+    }
 
     /* ================= 1. SPLASH LOGO INTRO ================= */
     #splash-screen {
@@ -41,8 +65,8 @@
       height: min(350px, 80vw);
       border-radius: 50%;
       background: radial-gradient(circle at center, #07090d 55%, #020305 100%);
-      border: 1px solid rgba(56, 189, 248, 0.16);
-      box-shadow: 0 0 60px rgba(56, 189, 248, 0.14), inset 0 0 30px rgba(0, 0, 0, 0.95);
+      border: 1px solid rgba(124, 58, 237, 0.16);
+      box-shadow: 0 0 60px rgba(124, 58, 237, 0.14), inset 0 0 30px rgba(0, 0, 0, 0.95);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -85,7 +109,7 @@
       font-size: clamp(4rem, 15vw, 5.5rem);
       font-weight: 300;
       color: #fff;
-      text-shadow: 0 0 10px #38bdf8, 0 0 22px #0284c7, 0 0 38px #0369a1;
+      text-shadow: 0 0 10px #7c3aed, 0 0 22px #6d28d9, 0 0 38px #5b21b6;
       margin-top: -8px;
       opacity: 0;
     }
@@ -134,7 +158,7 @@
       z-index: 40;
       background: rgba(8, 11, 17, 0.88);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+      border-bottom: 1px solid rgba(124, 58, 237, 0.14);
     }
     .nav-inner {
       max-width: 1180px;
@@ -161,31 +185,45 @@
       padding: 4px 8px;
       border-radius: 6px;
       background: #0f172a;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #38bdf8;
-      text-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+      border: 1px solid rgba(124, 58, 237, 0.4);
+      color: #7c3aed;
+      text-shadow: 0 0 8px rgba(124, 58, 237, 0.6);
       font-size: 0.85rem;
     }
     .nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
     .nav-links a {
+      position: relative;
       color: #94a3b8;
       text-decoration: none;
       font-size: 0.86rem;
       transition: color 0.2s;
     }
-    .nav-links a:hover { color: #38bdf8; }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -6px;
+      height: 2px;
+      background: linear-gradient(90deg, #7c3aed, #c4b5fd);
+      transition: right 0.2s ease;
+    }
+    .nav-links a:hover { color: #c4b5fd; }
+    .nav-links a:hover::after { right: 0; }
 
     /* ================= SHARED LAYOUT & WIREFRAME STYLES ================= */
     .container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 40px 20px 80px;
+      padding: 48px 20px 88px;
     }
-    section { margin-bottom: 84px; }
+    section { margin-bottom: 84px; scroll-margin-top: 96px; }
+    .section-heading { margin-bottom: 22px; }
     .section-tag {
       font-family: "Courier New", monospace;
       font-size: 0.8rem;
-      color: #38bdf8;
+      color: #7c3aed;
+      text-shadow: 0 1px 6px rgba(8, 11, 17, 0.95);
       letter-spacing: 0.16em;
       text-transform: uppercase;
       display: block;
@@ -194,19 +232,9 @@
     .section-title {
       font-size: clamp(1.6rem, 3.8vw, 2.3rem);
       font-weight: 700;
+      letter-spacing: -0.035em;
       margin-bottom: 24px;
     }
-    .btn-ghost {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .btn-ghost:hover { background: rgba(56, 189, 248, 0.22); }
 
     /* ================= 3. CURRENCY-BUILT UPCOMING EVENTS BANNER ================= */
     .banner-stage {
@@ -214,13 +242,13 @@
       width: 100%;
       min-height: clamp(320px, 46vw, 480px);
       border-radius: 20px;
-      background: #0d131f;
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: linear-gradient(135deg, #111827, #0d131f 55%, #1b1230);
+      border: 1px solid rgba(124, 58, 237, 0.28);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 32px rgba(124, 58, 237, 0.08);
     }
     #currencyGrid {
       position: absolute;
@@ -236,44 +264,64 @@
       z-index: 1;
       opacity: 0;
       transition: opacity 0.8s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       background:
         radial-gradient(circle at 75% 30%, rgba(16, 185, 129, 0.14), transparent 50%),
         repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 10px, transparent 10px, transparent 20px),
         #0c121e;
     }
     .banner-content img {
-      width: 100%;
+      width: 58%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      object-position: right center;
       position: absolute;
       inset: 0;
+      left: auto;
     }
     .slot-label {
       font-family: "Courier New", monospace;
       font-size: 0.8rem;
-      color: #7dd3fc;
-      border: 1px dashed rgba(56, 189, 248, 0.45);
+      color: #c4b5fd;
+      border: 1px dashed rgba(124, 58, 237, 0.45);
       background: rgba(8, 11, 17, 0.78);
       padding: 7px 14px;
       border-radius: 999px;
       text-align: center;
     }
     .banner-overlay {
-      position: relative;
+      position: absolute;
+      inset: 0 auto 0 0;
       z-index: 3;
+      width: 62%;
       padding: clamp(20px, 4vw, 34px);
-      background: linear-gradient(to top, rgba(6, 9, 15, 0.96) 30%, rgba(6, 9, 15, 0.65) 75%, transparent 100%);
+      background: linear-gradient(90deg, rgba(6, 9, 15, 0.98), rgba(6, 9, 15, 0.86) 68%, transparent);
       opacity: 0;
       transform: translateY(14px);
       transition: all 0.7s ease;
       display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
       gap: 16px;
+    }
+    .banner-overlay > div { max-width: 360px; }
+    @media (max-width: 640px) {
+      .banner-stage { min-height: 560px; }
+      .banner-content {
+        background: #0c121e;
+      }
+      .banner-content img {
+        width: 100%;
+        height: 58%;
+        object-position: center top;
+      }
+      .banner-overlay {
+        inset: auto 0 0;
+        width: 100%;
+        height: 68%;
+        justify-content: flex-end;
+        background: linear-gradient(to bottom, transparent, rgba(6, 9, 15, 0.96) 20%);
+      }
     }
     .pill-live {
       display: inline-block;
@@ -289,13 +337,16 @@
     .btn-cta {
       padding: 12px 22px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #38bdf8, #10b981);
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
       color: #05080f;
       font-weight: 700;
       font-size: 0.88rem;
       text-decoration: none;
       display: inline-block;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
+    .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(124, 58, 237, 0.38); }
 
     /* ================= 4. BLOGS BY MEMBERS ================= */
     .grid-3 {
@@ -307,17 +358,21 @@
     @media (max-width: 580px) { .grid-3 { grid-template-columns: 1fr; } }
 
     .card {
-      background: #0d131f;
+      position: relative;
+      background: rgba(13, 19, 31, 0.94);
       border: 1px solid rgba(148, 163, 184, 0.15);
       border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
     .card:hover {
       transform: translateY(-5px);
-      border-color: rgba(56, 189, 248, 0.45);
+      border-color: rgba(124, 58, 237, 0.45);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.32), 0 0 24px rgba(124, 58, 237, 0.12);
     }
     .img-box {
       width: 100%;
@@ -337,7 +392,9 @@
       object-fit: cover;
       position: absolute;
       inset: 0;
+      transition: transform 0.5s ease;
     }
+    .card:hover .img-box img { transform: scale(1.04); }
     .card-body {
       padding: 20px;
       flex: 1;
@@ -347,7 +404,7 @@
     }
     .blog-meta {
       font-size: 0.76rem;
-      color: #38bdf8;
+      color: #7c3aed;
       font-family: monospace;
       margin-bottom: 6px;
     }
@@ -368,9 +425,11 @@
     /* ================= 5. AD / FINTECH SUPPORT STRIP ================= */
     .support-bar {
       background: linear-gradient(90deg, rgba(13, 19, 31, 0.9), rgba(16, 26, 43, 0.9));
-      border: 1px dashed rgba(56, 189, 248, 0.32);
+      border: 1px dashed rgba(124, 58, 237, 0.32);
       border-radius: 18px;
       padding: 28px 24px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(10px);
     }
     .sponsor-grid {
       display: grid;
@@ -411,14 +470,18 @@
       .about-split.reverse .about-media { order: 0; }
     }
     .about-text {
-      background: #0d131f;
+      position: relative;
+      overflow: hidden;
+      background: rgba(13, 19, 31, 0.94);
       border: 1px solid rgba(148, 163, 184, 0.14);
       border-radius: 18px;
       padding: clamp(22px, 4vw, 34px);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
     }
     .about-text h3 {
       font-size: 1.35rem;
-      color: #38bdf8;
+      color: #7c3aed;
       margin-bottom: 12px;
     }
     .about-text p {
@@ -426,11 +489,19 @@
       font-size: 0.94rem;
       line-height: 1.7;
     }
+    .about-text p + p { margin-top: 12px; }
+    .about-intro {
+      max-width: 780px;
+      margin: -8px 0 34px;
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      line-height: 1.75;
+    }
     .about-media {
       height: 270px;
       border-radius: 18px;
       background: #111927;
-      border: 1px dashed rgba(56, 189, 248, 0.32);
+      border: 1px dashed rgba(124, 58, 237, 0.32);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -444,6 +515,7 @@
       position: absolute;
       inset: 0;
     }
+    .about-split.reverse .about-media img { object-position: center 78%; }
 
     /* ================= 7. OUR TEAM (GROUP PHOTO + MEMBER CARDS) ================= */
     .team-group-banner {
@@ -475,16 +547,21 @@
     @media (max-width: 520px) { .grid-4 { grid-template-columns: 1fr; } }
 
     .member-card {
-      background: #0d131f;
+      position: relative;
+      overflow: hidden;
+      background: rgba(13, 19, 31, 0.94);
       border: 1px solid rgba(148, 163, 184, 0.14);
       border-radius: 16px;
       padding: 20px;
       text-align: center;
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
     .member-card:hover {
       transform: translateY(-5px);
-      border-color: rgba(16, 185, 129, 0.45);
+      border-color: rgba(124, 58, 237, 0.5);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.3), 0 0 22px rgba(124, 58, 237, 0.12);
     }
     .member-photo {
       width: 115px;
@@ -492,7 +569,7 @@
       margin: 0 auto 14px;
       border-radius: 50%;
       background: #131c2e;
-      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border: 1px dashed rgba(124, 58, 237, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -500,7 +577,7 @@
       overflow: hidden;
       font-family: monospace;
       font-size: 0.72rem;
-      color: #7dd3fc;
+      color: #c4b5fd;
       padding: 6px;
     }
     .member-photo img {
@@ -528,7 +605,7 @@
     .modal-backdrop.open { display: flex; }
     .modal-box {
       background: #0f172a;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(124, 58, 237, 0.35);
       border-radius: 18px;
       max-width: 600px;
       width: 100%;
@@ -553,6 +630,31 @@
       transition: opacity 0.65s ease, transform 0.65s ease;
     }
     .reveal.visible { opacity: 1; transform: translateY(0); }
+    .card-build-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      overflow: hidden;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    .card-build-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(11, 17, 30, 0.96);
+      border: 1px solid rgba(124, 58, 237, 0.22);
+      color: #a78bfa;
+      font: 700 clamp(1rem, 2vw, 1.6rem) monospace;
+      text-shadow: 0 0 12px rgba(124, 58, 237, 0.65);
+      opacity: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
 
     footer {
       border-top: 1px solid rgba(148, 163, 184, 0.14);
@@ -564,7 +666,10 @@
   </style>
 </head>
 <body>
-
+  <div class="background-slideshow" aria-hidden="true">
+    <div class="background-slide is-active" style="background-image: linear-gradient(rgba(8, 11, 17, 0.55), rgba(8, 11, 17, 0.72)), url('images/vitb-campus.jpg');"></div>
+    <div class="background-slide"></div>
+  </div>
   <!-- 1. ANIMATED LOGO SPLASH SCREEN -->
   <div id="splash-screen" onclick="dismissSplash()">
     <div class="logo-circle">
@@ -615,34 +720,27 @@
 
     <!-- 3. CURRENCY-BUILT UPCOMING EVENTS BANNER -->
     <section id="events">
-      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
-        <div>
-          <span class="section-tag">// Live & Upcoming</span>
-          <h2 class="section-title" style="margin-bottom: 0;">Upcoming Events</h2>
-        </div>
-        <div style="display: flex; gap: 8px;">
-          <button class="btn-ghost" onclick="buildBanner()">↻ Replay Currency Build</button>
-          <button class="btn-ghost" onclick="location.reload()">↻ Replay Logo</button>
-        </div>
+      <div class="section-heading">
+        <span class="section-tag">// Live & Upcoming</span>
+        <h2 class="section-title" style="margin-bottom: 0;">Upcoming Events</h2>
       </div>
 
       <div class="banner-stage" id="bannerStage">
         <div id="currencyGrid"></div>
 
         <div class="banner-content" id="bannerContent">
-          <img src="images/banner.jpg" alt="Upcoming Event Banner" onerror="this.style.display='none'" />
-          <span class="slot-label" style="margin-bottom: 110px;">[ BIG BANNER PICTURE SLOT: images/banner.jpg ]</span>
+          <img src="images/upcoming events.jpg" alt="Broaden Your Horizons interactive workshop poster with Caplexus Capital" />
         </div>
 
         <div class="banner-overlay" id="bannerOverlay">
           <div>
-            <span class="pill-live">● UPCOMING FLAGSHIP EVENT</span>
-            <h3 style="font-size: clamp(1.35rem, 3.2vw, 2.1rem);">[Flagship Event Title Placeholder]</h3>
-            <p style="color: #94a3b8; font-size: 0.94rem; max-width: 620px; margin-top: 6px;">
-              [Date • VIT Bhopal Auditorium • Short description of your FinTech hackathon, mock trading competition, or industry speaker session.]
+            <span class="pill-live">● UPCOMING INTERACTIVE WORKSHOP</span>
+            <h3 style="font-size: clamp(1.5rem, 3.2vw, 2.35rem);">Broaden Your Horizons</h3>
+            <p style="color: #cbd5e1; font-size: 0.96rem; max-width: 480px; margin-top: 8px; line-height: 1.7;">
+              Join FinTech Club and Caplexus Capital to explore high-growth careers across finance and FinTech, understand the skills they call for, and shape a practical 6–12 month learning roadmap.
             </p>
           </div>
-          <a href="#team" class="btn-cta">[Register / Learn More]</a>
+          <a href="images/upcoming%20events.jpg" class="btn-cta" target="_blank" rel="noopener noreferrer">View Workshop Poster ↗</a>
         </div>
       </div>
     </section>
@@ -653,7 +751,7 @@
       <h2 class="section-title">Blogs by Our Members</h2>
 
       <div class="grid-3">
-        <article class="card">
+        <article class="card build-on-scroll">
           <div class="img-box">
             <img src="images/blog1.jpg" alt="Blog 1" onerror="this.style.display='none'" />
             <span class="slot-label">[ SLOT: images/blog1.jpg ]</span>
@@ -668,7 +766,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card build-on-scroll">
           <div class="img-box">
             <img src="images/blog2.jpg" alt="Blog 2" onerror="this.style.display='none'" />
             <span class="slot-label">[ SLOT: images/blog2.jpg ]</span>
@@ -683,7 +781,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card build-on-scroll">
           <div class="img-box">
             <img src="images/blog3.jpg" alt="Blog 3" onerror="this.style.display='none'" />
             <span class="slot-label">[ SLOT: images/blog3.jpg ]</span>
@@ -708,19 +806,19 @@
         <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 4px;">[Space for FinTech sponsors, brand promotions, and industry supporters backing VITB FinTech Club]</p>
 
         <div class="sponsor-grid">
-          <div class="sponsor-slot">
+          <div class="sponsor-slot build-on-scroll">
             <img src="images/ad1.png" alt="Partner 1" onerror="this.style.display='none'" />
             <span class="slot-label">[ images/ad1.png ]</span>
           </div>
-          <div class="sponsor-slot">
+          <div class="sponsor-slot build-on-scroll">
             <img src="images/ad2.png" alt="Partner 2" onerror="this.style.display='none'" />
             <span class="slot-label">[ images/ad2.png ]</span>
           </div>
-          <div class="sponsor-slot">
+          <div class="sponsor-slot build-on-scroll">
             <img src="images/ad3.png" alt="Partner 3" onerror="this.style.display='none'" />
             <span class="slot-label">[ images/ad3.png ]</span>
           </div>
-          <div class="sponsor-slot">
+          <div class="sponsor-slot build-on-scroll">
             <img src="images/ad4.png" alt="Partner 4" onerror="this.style.display='none'" />
             <span class="slot-label">[ images/ad4.png ]</span>
           </div>
@@ -732,30 +830,37 @@
     <section id="about" class="reveal">
       <span class="section-tag">// Our Story & Impact</span>
       <h2 class="section-title">About FinTech Club</h2>
+      <p class="about-intro">
+        FinTech Club at VIT Bhopal is a student community exploring what happens when finance meets technology. We make an exciting, sometimes intimidating field easier to approach by connecting everyday money questions with the software and data shaping modern financial services.
+      </p>
 
       <div class="about-split">
-        <div class="about-text">
+        <div class="about-text build-on-scroll">
           <h3>What We Do</h3>
           <p>
-            [Dedicated space explaining what FinTech Club VIT Bhopal actively does today — hands-on coding bootcamps, algorithmic trading challenges, financial literacy workshops, and building real-world FinTech prototypes across campus.]
+            We explore financial literacy, digital payments, markets, data analytics, blockchain, and algorithmic trading. Through peer learning, guided discussions, and practical exercises, members can move from core concepts to small experiments: reading market data, sketching a digital product, or testing a simple strategy against historical data.
+          </p>
+          <p>
+            Learning is collaborative and beginner-friendly. Students with interests in coding, finance, design, or business bring different perspectives to the same problems. Along the way, we look beyond the technology itself and ask how financial products can be useful, secure, accessible, and worthy of people's trust.
           </p>
         </div>
-        <div class="about-media">
-          <img src="images/what-we-do.jpg" alt="What We Do" onerror="this.style.display='none'" />
-          <span class="slot-label">[ PHOTO SLOT: images/what-we-do.jpg ]</span>
+        <div class="about-media build-on-scroll">
+          <img src="images/Screenshot 2026-12-16 192406.jpg" alt="VIT Bhopal campus building in daylight" />
         </div>
       </div>
 
       <div class="about-split reverse">
-        <div class="about-text">
-          <h3>What We Did</h3>
+        <div class="about-text build-on-scroll">
+          <h3>Our Journey So Far</h3>
           <p>
-            [Dedicated space highlighting past milestones, flagship hackathons, guest speaker sessions with finance leaders, and student projects shipped by previous cohorts at VIT Bhopal.]
+            Every club is shaped by the people who show up. This photo captures the 2024–25 core team at VIT Bhopal—a snapshot of the students carrying ideas forward and building a community around fintech.
+          </p>
+          <p>
+            Progress is made in big milestones and in smaller steps: sharing what we learn, exploring practical challenges, and helping new members find their place in the field. Each cohort brings fresh perspectives and gives the next one a stronger starting point for the conversations, projects, and collaborations still to come.
           </p>
         </div>
-        <div class="about-media">
-          <img src="images/what-we-did.jpg" alt="What We Did" onerror="this.style.display='none'" />
-          <span class="slot-label">[ PHOTO SLOT: images/what-we-did.jpg ]</span>
+        <div class="about-media build-on-scroll">
+          <img src="images/image.jpg" alt="FinTech Club core team for 2024–25 gathered on campus" />
         </div>
       </div>
     </section>
@@ -765,13 +870,13 @@
       <span class="section-tag">// The People Behind The Code</span>
       <h2 class="section-title">Our Team</h2>
 
-      <div class="team-group-banner">
+      <div class="team-group-banner build-on-scroll">
         <img src="images/team-group.jpg" alt="FinTech Club Full Team" onerror="this.style.display='none'" />
         <span class="slot-label">[ FULL TEAM GROUP PHOTO SLOT: images/team-group.jpg • 1200×400 ]</span>
       </div>
 
       <div class="grid-4">
-        <div class="member-card">
+        <div class="member-card build-on-scroll">
           <div class="member-photo">
             <img src="images/member1.jpg" alt="Member 1" onerror="this.style.display='none'" />
             <span>[ member1.jpg ]</span>
@@ -779,7 +884,7 @@
           <h4>[Member Name 01]</h4>
           <p class="member-role">[President / Lead Role]</p>
         </div>
-        <div class="member-card">
+        <div class="member-card build-on-scroll">
           <div class="member-photo">
             <img src="images/member2.jpg" alt="Member 2" onerror="this.style.display='none'" />
             <span>[ member2.jpg ]</span>
@@ -787,7 +892,7 @@
           <h4>[Member Name 02]</h4>
           <p class="member-role">[Vice President / Role]</p>
         </div>
-        <div class="member-card">
+        <div class="member-card build-on-scroll">
           <div class="member-photo">
             <img src="images/member3.jpg" alt="Member 3" onerror="this.style.display='none'" />
             <span>[ member3.jpg ]</span>
@@ -795,7 +900,7 @@
           <h4>[Member Name 03]</h4>
           <p class="member-role">[Technical Lead]</p>
         </div>
-        <div class="member-card">
+        <div class="member-card build-on-scroll">
           <div class="member-photo">
             <img src="images/member4.jpg" alt="Member 4" onerror="this.style.display='none'" />
             <span>[ member4.jpg ]</span>
@@ -823,6 +928,44 @@
   </footer>
 
   <script>
+    // Add each background image here; keep the files in the images folder.
+    const backgroundImages = [
+      'images/vitb-campus.jpg',
+      'images/Screenshot 2026-12-16 192153.jpg',
+      'images/Screenshot 2026-12-16 192406.jpg',
+      'images/Screenshot 2026-12-16 192549.jpg',
+      'images/image.jpg'
+    ];
+    const backgroundLayers = document.querySelectorAll('.background-slide');
+    const preloadedBackgrounds = backgroundImages.map((src) => {
+      const image = new Image();
+      image.onerror = () => console.error(`Unable to load background image: ${src}`);
+      image.src = src;
+      return image;
+    });
+    let activeBackgroundIndex = 0;
+    let activeBackgroundLayer = 0;
+
+    function showNextBackground() {
+      const nextIndex = (activeBackgroundIndex + 1) % backgroundImages.length;
+      const nextImage = preloadedBackgrounds[nextIndex];
+      if (!nextImage.complete || nextImage.naturalWidth === 0) return;
+
+      const nextLayerIndex = 1 - activeBackgroundLayer;
+      const nextLayer = backgroundLayers[nextLayerIndex];
+      nextLayer.style.backgroundImage = `linear-gradient(rgba(8, 11, 17, 0.55), rgba(8, 11, 17, 0.72)), url("${backgroundImages[nextIndex]}")`;
+      nextLayer.classList.add('is-active');
+      backgroundLayers[activeBackgroundLayer].classList.remove('is-active');
+      activeBackgroundIndex = nextIndex;
+      activeBackgroundLayer = nextLayerIndex;
+    }
+
+    if (backgroundImages.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => {
+        if (document.visibilityState === 'visible') showNextBackground();
+      }, 7000);
+    }
+
     // Currency Building-Block Animation
     const symbols = ['₹', '$', '€', '£', '¥', '₿'];
     const grid = document.getElementById('currencyGrid');
@@ -832,7 +975,7 @@
     for (let i = 0; i < 24; i++) {
       const cell = document.createElement('div');
       cell.textContent = symbols[i % symbols.length];
-      cell.style.cssText = 'display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:clamp(1.4rem,3vw,2.2rem);font-weight:bold;color:#38bdf8;background:rgba(11,17,30,0.94);border:1px solid rgba(56,189,248,0.2);text-shadow:0 0 12px rgba(56,189,248,0.7);opacity:0;';
+      cell.style.cssText = 'display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:clamp(1.4rem,3vw,2.2rem);font-weight:bold;color:#7c3aed;background:rgba(11,17,30,0.94);border:1px solid rgba(124,58,237,0.2);text-shadow:0 0 12px rgba(124,58,237,0.7);opacity:0;';
       grid.appendChild(cell);
     }
 
@@ -867,6 +1010,41 @@
         overlay.style.opacity = '1';
         overlay.style.transform = 'translateY(0)';
       }, 1050);
+    }
+
+    function animateCardBuild(target) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const buildGrid = document.createElement('div');
+      buildGrid.className = 'card-build-grid';
+      buildGrid.setAttribute('aria-hidden', 'true');
+      const cells = [];
+
+      for (let i = 0; i < 12; i++) {
+        const cell = document.createElement('span');
+        cell.className = 'card-build-cell';
+        cell.textContent = symbols[i % symbols.length];
+        cell.style.transform = `translate(${(Math.random() - 0.5) * 90}px, ${(Math.random() - 0.5) * 70}px) scale(0.45)`;
+        buildGrid.appendChild(cell);
+        cells.push(cell);
+      }
+
+      target.appendChild(buildGrid);
+      requestAnimationFrame(() => {
+        cells.forEach((cell, i) => {
+          cell.style.transition = `opacity 0.45s ease ${(i % 4) * 35}ms, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) ${(i % 4) * 35}ms`;
+          cell.style.opacity = '1';
+          cell.style.transform = 'translate(0, 0) scale(1)';
+        });
+      });
+
+      setTimeout(() => {
+        cells.forEach((cell) => {
+          cell.style.opacity = '0';
+          cell.style.transform = 'scale(1.08)';
+        });
+        setTimeout(() => buildGrid.remove(), 500);
+      }, 700);
     }
 
     // Splash Screen Timing
@@ -915,7 +1093,18 @@
       });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const buildObserver = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        currentObserver.unobserve(entry.target);
+        const siblings = Array.from(entry.target.parentElement.children)
+          .filter(element => element.classList.contains('build-on-scroll'));
+        const delay = siblings.indexOf(entry.target) * 120;
+        setTimeout(() => animateCardBuild(entry.target), delay);
+      });
+    }, { threshold: 0.18 });
+    document.querySelectorAll('.build-on-scroll').forEach(el => buildObserver.observe(el));
   </script>
 </body>
 </html>
-
