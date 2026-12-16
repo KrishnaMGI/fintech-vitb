@@ -1,0 +1,227 @@
+FINTECH CLUB WEBSITE - FUTURE EDITING GUIDE
+==========================================
+
+This guide is for the standalone website in this folder:
+  index.html
+  images\
+
+Keep index.html and the images folder together. The site uses relative image
+paths, so do not move images outside the images folder or use paths from your
+computer such as C:\Users\...
+
+
+1. IMAGE FILES STILL NEEDED
+---------------------------
+
+Add these files inside images\ using the exact names below. Filenames and
+extensions must match the references in index.html. This matters especially
+when the site is published, because web hosting can treat uppercase and
+lowercase names as different.
+
+BLOG COVER IMAGES (optional until the blog cards are ready)
+  blog1.jpg  - Algorithmic trading / quantitative finance blog
+  blog2.jpg  - UPI / digital payments blog
+  blog3.jpg  - Blockchain / smart contracts blog
+
+  Recommended: landscape photos or illustrations around 1200 x 750 pixels.
+  The cards crop images to fit, so keep the main subject near the center.
+
+TEAM MEMBER PHOTOS
+  member1.jpg - first member card
+  member2.jpg - second member card
+  member3.jpg - third member card
+  member4.jpg - fourth member card
+
+  Recommended: one clear, square headshot per person, around 600 x 600 pixels.
+  The site displays these as circles, so keep faces centered and away from the
+  edges. Update each member's displayed name and role in index.html as well.
+
+PARTNER LOGOS (optional; only add real partners)
+  ad1.png
+  ad2.png
+  ad3.png
+  ad4.png
+
+  Recommended: transparent PNG logos with enough contrast against a dark
+  background. Do not use a sponsor's logo without permission.
+
+ALREADY PROVIDED
+  team-group.jpg - used in the full-team banner
+
+The About section, event poster, and current background slideshow already have
+their images. Do not rename those files unless you also update every matching
+path in index.html.
+
+
+2. IMAGE HANDLING TIPS
+----------------------
+
+Put each image in images\. Use the exact extension shown above. If a source
+image is PNG but a .jpg file is required, convert it to JPEG; do not just
+change the filename extension.
+
+Use reasonably sized images for faster loading. For photos, JPEG is usually
+appropriate; for logos that need transparency, use PNG. Around 1 MB or less
+per image is a useful target when image quality permits.
+
+The page uses object-fit cropping for blog, team, and profile images. Check the
+preview after adding images; a wide photo may crop differently on a phone.
+
+Keep the original image files somewhere safe before replacing an image.
+
+
+3. CURRENT IMAGE MAP
+--------------------
+
+Event banner and poster:
+  images/upcoming events.jpg
+
+About section:
+  images/Screenshot 2026-12-16 192406.jpg - campus photo
+  images/image.jpg                         - 2024-25 core-team photo
+
+Background slideshow:
+  images/vitb-campus.jpg
+  images/Screenshot 2026-12-16 192153.jpg
+  images/Screenshot 2026-12-16 192406.jpg
+  images/Screenshot 2026-12-16 192549.jpg
+  images/image.jpg
+
+Team section:
+  images/team-group.jpg
+  images/member1.jpg through images/member4.jpg - still needed
+
+Blog section:
+  images/blog1.jpg through images/blog3.jpg - still needed
+
+Partner section:
+  images/ad1.png through images/ad4.png - optional
+
+Other files in images\ may not currently be used by the page. Do not delete
+them until you have checked whether a path in index.html refers to them.
+Avoid publishing Screenshot 2026-12-16 192510.jpg unless you have permission
+to use it and its visible watermark has been addressed.
+
+
+4. ADDING OR CHANGING A BACKGROUND SLIDESHOW IMAGE
+--------------------------------------------------
+
+1. Copy the new image into images\.
+2. Open index.html in a text editor.
+3. Find the JavaScript array named backgroundImages near the end of the file.
+4. Add the image's relative path as a quoted entry, with a comma after the
+   previous entry. Example:
+
+     'images/new-campus-photo.jpg',
+
+5. Save and preview the page. Use forward slashes in HTML paths, even on
+   Windows. Match the filename's spelling, spaces, and capitalization.
+
+The slideshow currently changes every 7 seconds. Reduced-motion preferences
+disable automatic background cycling.
+
+
+5. UPDATING EVENT CONTENT
+-------------------------
+
+The event section is near the top of the page, under section id="events".
+Update the poster, heading, description, and poster link together.
+
+The current poster filename contains a space:
+  images/upcoming events.jpg
+
+Its image uses that filename in the img src. The link encodes the space as
+%20: images/upcoming%20events.jpg. If you rename the poster, update both paths.
+Only publish event dates, registration URLs, and details that have been
+confirmed.
+
+
+6. UPDATING BLOG CARDS AND ARTICLES
+-----------------------------------
+
+The blog cards are under section id="blogs". Each card has its own image,
+author/category, title, short summary, and Read Article button.
+
+The full text shown when a reader opens an article is stored later in the
+JavaScript array named blogs. Keep the card and the matching blogs entry
+consistent. The first card opens blogs[0], the second opens blogs[1], and the
+third opens blogs[2].
+
+Replace the bracketed placeholder text with approved author names and content.
+Do not remove or reorder the cards without also updating their openBlog indexes.
+
+
+7. UPDATING TEAM AND FOOTER DETAILS
+-----------------------------------
+
+The team section is under section id="team".
+
+The full group photo is images/team-group.jpg. The four portraits are
+images/member1.jpg through images/member4.jpg. Replace each placeholder name
+and role in the markup with the correct details. Keep the same order as the
+portrait files.
+
+The footer currently has a contact/social-links placeholder. Replace it only
+when the club has confirmed contact details and destination links.
+
+
+8. COLORS, LAYOUT, AND ANIMATIONS
+---------------------------------
+
+The page's CSS is inside the <style> block near the beginning of index.html.
+The royal-purple accent currently uses #7c3aed in multiple places. Search for
+that color before changing it, so buttons, headings, borders, and animations
+remain visually consistent. Other purple shades are also used for gradients
+and highlights.
+
+Section layout styles are grouped in the same CSS block. Make small changes
+and check both a desktop-sized window and a phone-sized window.
+
+Scroll-triggered tile builds and the opening banner animation are implemented
+in the script near the bottom of index.html. They respect the operating
+system/browser reduced-motion preference. Avoid changing these scripts unless
+you intend to change the animation behavior.
+
+
+9. PREVIEW AND CHECK YOUR CHANGES
+---------------------------------
+
+Recommended workflow in Visual Studio Code:
+1. Open the mypage folder.
+2. Open index.html with the Live Server extension if it is already installed.
+   Otherwise, open the file in a browser.
+3. Check every section, including the team banner, images, and links.
+4. Check a narrow/mobile viewport as well as desktop.
+5. If an image is missing, verify that it is inside images\, its filename and
+   extension exactly match the HTML path, and the image file itself opens.
+
+Do not treat a missing image as fixed just because a placeholder is hidden.
+Confirm the actual photo or logo appears in the preview.
+
+
+10. COPYING THE SITE TO THE SEPARATE GIT REPOSITORY
+---------------------------------------------------
+
+The Git repository is separate from this working folder. When ready, copy the
+updated index.html, the required images\ files, and this guide into the
+repository so its root has this shape:
+
+  repository\
+    index.html
+    SITE-EDITING-GUIDE.txt
+    images\
+      ...image files...
+
+Keep the images folder beside index.html. Do not copy only index.html.
+Preview the copied version before publishing.
+
+If using Git in a terminal, run these commands from the repository folder:
+
+  git status
+  git add index.html images SITE-EDITING-GUIDE.txt
+  git commit -m "Update FinTech Club website"
+  git push
+
+Review git status before committing, and do not add private or unlicensed
+photos. If using GitHub's website instead, upload index.html, the guide, and
+the images folder while preserving the same folder structure.
